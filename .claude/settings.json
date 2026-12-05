@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r \".tool_input.file_path // empty\"); case \"$f\" in *.py) cd \"$CLAUDE_PROJECT_DIR\" && out=$(python3 -m unittest discover tests 2>&1) || { printf \"Unit tests failed after editing %s:\\n%s\\n\" \"$f\" \"$(printf \"%s\" \"$out\" | tail -25)\" >&2; exit 2; };; esac",
+            "timeout": 60,
+            "statusMessage": "Running unit tests"
+          }
+        ]
+      }
+    ]
+  }
+}
