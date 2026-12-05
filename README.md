@@ -8,16 +8,20 @@ This repo proposes extra fields and metadata for a solar quote request form so s
 
 All data in this repo is fake: `555-01xx` phone numbers, `example.com` emails, and made-up addresses.
 
-## What's here
+## Project structure
 
-| Path | What it is |
-|---|---|
-| `docs/index.html` | The proposal as a tabbed page: overview, current vs. proposed form, field table, sample record, data flow. A single file with no dependencies. |
-| `src/quote_check.py` | The code sample. It cleans and checks quote submissions (CSV in, JSON out). |
-| `data/sample_submissions.csv` | 8 fake submissions, seeded with typical problems. |
-| `tests/test_quote_check.py` | Unit tests (standard library `unittest`). |
-| `.claude/skills/check-quotes/SKILL.md` | A Claude Code skill that runs the script and reports its results. |
-| `ai-transcript.md` | The conversation with Claude Code used to build this repo. |
+```
+solar-quote-form-data/
+├── CLAUDE.md, AGENTS.md          notes for AI coding agents (CLAUDE.md imports AGENTS.md)
+├── .claude/
+│   ├── settings.json             hook: runs the unit tests after every Python edit
+│   └── skills/check-quotes/      Claude Code skill that runs the checker and reports results
+├── docs/index.html               the proposal as a tabbed page, one file, no dependencies
+├── src/quote_check.py            the code sample: cleans and checks submissions (CSV in, JSON out)
+├── data/sample_submissions.csv   8 fake submissions seeded with typical problems
+├── tests/test_quote_check.py     unit tests (standard library unittest)
+└── ai-transcript.md              the conversation with Claude Code used to build this repo
+```
 
 ## The script
 
