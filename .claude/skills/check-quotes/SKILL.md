@@ -1,12 +1,12 @@
 ---
 name: check-quotes
-description: Clean and check a CSV of solar quote request submissions (normalize phone, email and address, add stable IDs, flag likely duplicates and bad data) by running scripts/quote_check.py. Use when asked to check, clean, validate or dedupe quote submissions.
-allowed-tools: Bash(python3 scripts/quote_check.py:*), Read
+description: Clean and check a CSV of solar quote request submissions (normalize phone, email and address, add stable IDs, flag likely duplicates and bad data) by running src/quote_check.py. Use when asked to check, clean, validate or dedupe quote submissions.
+allowed-tools: Bash(python3 src/quote_check.py:*), Read
 ---
 
 # Check quote submissions
 
-All checks are done by `scripts/quote_check.py`. Your job is to run it and report what it found. Do not redo or "improve" the checks yourself, so the results stay repeatable.
+All checks are done by `src/quote_check.py`. Your job is to run it and report what it found. Do not redo or "improve" the checks yourself, so the results stay repeatable.
 
 ## Steps
 
@@ -14,7 +14,7 @@ All checks are done by `scripts/quote_check.py`. Your job is to run it and repor
 2. From the repo root, run:
 
    ```bash
-   python3 scripts/quote_check.py <csv> -o checked_submissions.json
+   python3 src/quote_check.py <csv> -o checked_submissions.json
    ```
 
    Add `--now <UTC ISO timestamp>` only if the user asks for a processing time. Without it the output is fully repeatable.

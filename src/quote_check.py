@@ -6,9 +6,9 @@ gives each record a stable ID, flags likely duplicates and data problems,
 and writes the result as JSON. Same input always gives the same output.
 
 Usage:
-    python3 scripts/quote_check.py data/sample_submissions.csv
-    python3 scripts/quote_check.py data/sample_submissions.csv -o out.json
-    python3 scripts/quote_check.py data/sample_submissions.csv --now 2026-11-25T18:00:00Z
+    python3 src/quote_check.py data/sample_submissions.csv
+    python3 src/quote_check.py data/sample_submissions.csv -o out.json
+    python3 src/quote_check.py data/sample_submissions.csv --now 2026-11-25T18:00:00Z
 """
 import argparse
 import csv

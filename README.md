@@ -13,7 +13,7 @@ All data in this repo is fake: `555-01xx` phone numbers, `example.com` emails, a
 | Path | What it is |
 |---|---|
 | `docs/index.html` | The proposal as a tabbed page: overview, current vs. proposed form, field table, sample record, data flow. A single file with no dependencies. |
-| `scripts/quote_check.py` | The code sample. It cleans and checks quote submissions (CSV in, JSON out). |
+| `src/quote_check.py` | The code sample. It cleans and checks quote submissions (CSV in, JSON out). |
 | `data/sample_submissions.csv` | 8 fake submissions, seeded with typical problems. |
 | `tests/test_quote_check.py` | Unit tests (standard library `unittest`). |
 | `.claude/skills/check-quotes/SKILL.md` | A Claude Code skill that runs the script and reports its results. |
@@ -32,10 +32,10 @@ Output is repeatable: the same CSV always produces byte-identical JSON. Pass `--
 
 ```bash
 # run on the sample data (JSON to stdout, summary to stderr)
-python3 scripts/quote_check.py data/sample_submissions.csv
+python3 src/quote_check.py data/sample_submissions.csv
 
 # write to a file
-python3 scripts/quote_check.py data/sample_submissions.csv -o checked_submissions.json
+python3 src/quote_check.py data/sample_submissions.csv -o checked_submissions.json
 
 # run the tests
 python3 -m unittest discover tests
@@ -51,7 +51,7 @@ Known limits: phone numbers are US-only. Address handling is light normalization
 
 ## The Claude skill
 
-In Claude Code, from the repo root, ask "check the quote submissions" or run `/check-quotes`. The skill calls `scripts/quote_check.py` and reports the summary and the flagged records, using only what the script returned. The skill doesn't do the checks itself, so results are the same every time.
+In Claude Code, from the repo root, ask "check the quote submissions" or run `/check-quotes`. The skill calls `src/quote_check.py` and reports the summary and the flagged records, using only what the script returned. The skill doesn't do the checks itself, so results are the same every time.
 
 ## Viewing the page
 
