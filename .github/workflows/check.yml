@@ -1,0 +1,17 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      # GitHub's runners no longer ship Python 3.9, so uv fetches it to match macOS system Python.
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --no-project --python 3.9 python -m unittest discover tests
